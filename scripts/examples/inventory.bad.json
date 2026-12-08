@@ -1,0 +1,32 @@
+{
+  "screen": "Orders",
+  "route": "/orders",
+  "components": [
+    {
+      "name": "OrdersTable",
+      "kind": "data_view",
+      "states": [
+        {"state": "loading", "status": "present", "visual": "spinner"},
+        {"state": "empty", "status": "present", "recovery": "", "evidence": "src/orders/OrdersTable.tsx:58"},
+        {"state": "error", "status": "present", "evidence": "src/orders/useOrders.ts:22"},
+        {"state": "partial", "status": "missing"},
+        {"state": "permission denied", "status": "na"},
+        {"state": "many_items", "status": "present", "recovery": "Pages of 50", "evidence": "src/orders/useOrders.ts:9"},
+        {"state": "rate limited", "status": "present", "recovery": "Wait and retry"}
+      ]
+    },
+    {
+      "name": "CreateOrderDialog",
+      "kind": "form",
+      "states": [
+        {"state": "loading", "status": "present", "visual": "skeleton", "evidence": "src/orders/CreateOrderDialog.tsx:30"},
+        {"state": "error", "status": "present", "recovery": "Try again", "evidence": "src/orders/CreateOrderDialog.tsx:64"},
+        {"state": "success", "status": "present", "evidence": "src/orders/CreateOrderDialog.tsx:72"}
+      ]
+    },
+    {
+      "name": "StatusBadge",
+      "kind": "table"
+    }
+  ]
+}

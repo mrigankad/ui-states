@@ -1,0 +1,40 @@
+{
+  "screen": "Orders",
+  "route": "/orders",
+  "components": [
+    {
+      "name": "OrdersTable",
+      "kind": "data_view",
+      "states": [
+        {"state": "loading", "status": "present", "visual": "skeleton", "evidence": "src/orders/OrdersTable.tsx:41"},
+        {"state": "empty", "status": "present", "recovery": "Create order button", "evidence": "src/orders/OrdersTable.tsx:58"},
+        {"state": "error", "status": "present", "recovery": "Retry button, keeps filters", "evidence": "src/orders/useOrders.ts:22"},
+        {"state": "partial", "status": "present", "recovery": "Load more", "evidence": "src/orders/OrdersTable.tsx:83"},
+        {"state": "offline", "status": "present", "recovery": "Retry when online", "evidence": "src/orders/useOffline.ts:12"},
+        {"state": "permission_denied", "status": "present", "recovery": "Ask an account admin link", "evidence": "src/orders/OrdersGuard.tsx:9"},
+        {"state": "long_content", "status": "present", "recovery": "Full name in detail page", "evidence": "src/orders/OrderRow.tsx:19"},
+        {"state": "many_items", "status": "present", "recovery": "Pages of 50, count in footer", "evidence": "src/orders/useOrders.ts:9"}
+      ]
+    },
+    {
+      "name": "CreateOrderDialog",
+      "kind": "form",
+      "states": [
+        {"state": "loading", "status": "present", "visual": "none", "evidence": "src/orders/CreateOrderDialog.tsx:30"},
+        {"state": "error", "status": "present", "recovery": "Retry, draft kept", "evidence": "src/orders/CreateOrderDialog.tsx:64"},
+        {"state": "offline", "status": "present", "recovery": "Save disabled until reconnect", "evidence": "src/orders/useOffline.ts:12"},
+        {"state": "permission_denied", "status": "na", "reason": "dialog only opens from the admin-only button"},
+        {"state": "success", "status": "present", "evidence": "src/orders/CreateOrderDialog.tsx:72"}
+      ]
+    },
+    {
+      "name": "ExportButton",
+      "kind": "action",
+      "states": [
+        {"state": "loading", "status": "present", "visual": "none", "evidence": "src/orders/ExportButton.tsx:14"},
+        {"state": "error", "status": "present", "recovery": "Retry in toast", "evidence": "src/orders/ExportButton.tsx:27"},
+        {"state": "permission_denied", "status": "present", "recovery": "Hidden for viewers", "evidence": "src/orders/ExportButton.tsx:8"}
+      ]
+    }
+  ]
+}
